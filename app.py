@@ -22,20 +22,20 @@ st.set_page_config(
 
 
 # ==========================================================
-# CSS
+# CSS - ADAPTAÇÃO AUTOMÁTICA AO TEMA CLARO / ESCURO
 # ==========================================================
 st.markdown("""
 <style>
 
-/* FUNDO DA SIDEBAR */
+/* SIDEBAR - RESPEITA O TEMA DO STREAMLIT */
 section[data-testid="stSidebar"] {
-    background-color: #F8FAFC !important;
-    border-right: 1px solid #E2E8F0;
+    background-color: var(--secondary-background-color) !important;
+    border-right: 1px solid var(--border-color);
 }
 
 /* TÍTULO */
 .sgih-title {
-    color: #1E293B;
+    color: var(--text-color) !important;
     font-size: 16px;
     font-weight: 700;
     margin-bottom: 0px;
@@ -43,7 +43,8 @@ section[data-testid="stSidebar"] {
 
 /* SUBTÍTULO */
 .sgih-subtitle {
-    color: #64748B;
+    color: var(--text-color) !important;
+    opacity: 0.70;
     font-size: 11px;
     line-height: 1.3;
     margin-bottom: 14px;
@@ -54,38 +55,46 @@ div[data-testid="stSidebar"] button {
     text-align: left;
     background-color: transparent !important;
     border: none !important;
-    color: #334155 !important;
+    color: var(--text-color) !important;
     border-radius: 8px !important;
     font-weight: 500;
     transition: background-color 0.2s ease;
 }
 
-/* EFEITO AO PASSAR O MOUSE */
+/* EFEITO HOVER */
 div[data-testid="stSidebar"] button:hover {
-    background-color: #E2EFFF !important;
-    color: #1D4ED8 !important;
+    background-color: var(--background-color) !important;
+    color: var(--text-color) !important;
 }
 
 /* BADGE DE JOBS */
 .badge-job {
-    background: #EFF6FF;
-    border: 1px solid #BFDBFE;
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 8px 10px;
     margin-bottom: 10px;
-    color: #1D4ED8;
+    color: var(--text-color) !important;
     font-size: 12px;
 }
 
 /* DIVISORES */
 div[data-testid="stSidebar"] hr {
-    border-color: #E2E8F0;
+    border-color: var(--border-color);
 }
 
-/* CONFIGURAÇÕES E EXPANDER */
+/* EXPANDER */
 div[data-testid="stSidebar"] details {
-    background-color: #F1F5F9;
+    background-color: var(--background-color);
     border-radius: 8px;
+    color: var(--text-color) !important;
+}
+
+/* TEXTOS DA SIDEBAR */
+div[data-testid="stSidebar"] p,
+div[data-testid="stSidebar"] label,
+div[data-testid="stSidebar"] span {
+    color: var(--text-color);
 }
 
 </style>
