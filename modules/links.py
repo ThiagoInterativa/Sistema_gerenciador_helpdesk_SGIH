@@ -222,8 +222,10 @@ def mostrar_links_categoria(lista_links):
 
 def render():
 
+
+
     # ======================================================
-    # CSS
+    # CSS - ADAPTAÇÃO AUTOMÁTICA AO TEMA
     # ======================================================
 
     st.markdown(
@@ -235,75 +237,44 @@ def render():
            ================================================== */
 
         .link-card {
-
             width: 100%;
-
             margin-bottom: 24px;
-
         }
 
 
         /* ==================================================
            TÍTULO DO LINK
-           ==================================================
-           
-           ALTURA FIXA.
-
-           Isso garante que:
-           
-           "Sistema de Chamados"
-
-           e
-
-           "Base de Conhecimento"
-
-           ocupem exatamente o mesmo espaço.
-        */
+           ================================================== */
 
         .link-titulo {
-
             height: 48px;
-
             display: flex;
-
             align-items: flex-start;
-
             font-size: 16px;
-
             font-weight: 600;
 
-            color: #ffffff;
+            color: var(--text-color) !important;
 
             line-height: 22px;
-
             overflow: hidden;
-
             padding-right: 5px;
-
         }
 
 
         /* ==================================================
            DESCRIÇÃO
-           ==================================================
-           
-           Também possui altura fixa.
-        */
+           ================================================== */
 
         .link-descricao {
-
             height: 52px;
 
-            color: #9ca3af;
+            color: var(--text-color) !important;
+            opacity: 0.75;
 
             font-size: 12px;
-
             line-height: 18px;
-
             overflow: hidden;
-
             padding-right: 5px;
-
         }
 
 
@@ -312,18 +283,12 @@ def render():
            ================================================== */
 
         div.stLinkButton {
-
             width: 100%;
-
             margin-top: 4px;
-
         }
 
-
         div.stLinkButton > a {
-
             width: 100%;
-
         }
 
 
@@ -332,19 +297,13 @@ def render():
            ================================================== */
 
         .categoria-titulo {
-
             height: 42px;
-
             display: flex;
-
             align-items: center;
-
             font-size: 18px;
-
             font-weight: 600;
 
-            color: #ffffff;
-
+            color: var(--text-color) !important;
         }
 
 
@@ -353,33 +312,41 @@ def render():
            ================================================== */
 
         .categoria-linha {
-
             height: 1px;
 
-            background-color: #374151;
+            background-color: var(--border-color);
 
             margin-top: 4px;
-
             margin-bottom: 22px;
-
         }
 
 
         /* ==================================================
-           SEPARADOR PRINCIPAL
+           SEPARADORES
            ================================================== */
 
         hr {
-
-            border-color: #374151;
-
+            border-color: var(--border-color);
         }
 
+
+        /* ==================================================
+           CAMPO DE PESQUISA
+           ================================================== */
+
+        div[data-testid="stTextInput"] label {
+            color: var(--text-color) !important;
+        }
+
+        div[data-testid="stTextInput"] input {
+            color: var(--text-color) !important;
+        }
 
         </style>
         """,
         unsafe_allow_html=True
     )
+
 
 
     # ======================================================
