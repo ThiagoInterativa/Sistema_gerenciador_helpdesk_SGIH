@@ -20,46 +20,74 @@ st.set_page_config(
     page_icon="🖥️"
 )
 
+
 # ==========================================================
 # CSS
 # ==========================================================
 st.markdown("""
 <style>
+
+/* FUNDO DA SIDEBAR */
 section[data-testid="stSidebar"] {
-    background-color: #111827;
-    border-right: 1px solid #232b3d;
+    background-color: #F8FAFC !important;
+    border-right: 1px solid #E2E8F0;
 }
+
+/* TÍTULO */
 .sgih-title {
-    color: #ffffff;
+    color: #1E293B;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: 0px;
 }
+
+/* SUBTÍTULO */
 .sgih-subtitle {
-    color: #7d879c;
+    color: #64748B;
     font-size: 11px;
     line-height: 1.3;
     margin-bottom: 14px;
 }
+
+/* BOTÕES DO MENU */
+div[data-testid="stSidebar"] button {
+    text-align: left;
+    background-color: transparent !important;
+    border: none !important;
+    color: #334155 !important;
+    border-radius: 8px !important;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+div[data-testid="stSidebar"] button:hover {
+    background-color: #E2EFFF !important;
+    color: #1D4ED8 !important;
+}
+
+/* BADGE DE JOBS */
 .badge-job {
-    background: #0c2a4a;
-    border: 1px solid #1d4ed8;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
     border-radius: 8px;
     padding: 8px 10px;
     margin-bottom: 10px;
-    color: #85b7eb;
+    color: #1D4ED8;
     font-size: 12px;
 }
-div[data-testid="stSidebar"] button {
-    text-align: left;
-    background-color: transparent;
-    border: none;
-    color: #9fb0cc;
+
+/* DIVISORES */
+div[data-testid="stSidebar"] hr {
+    border-color: #E2E8F0;
 }
-div[data-testid="stSidebar"] button:hover {
-    background-color: #1a2233;
-    color: #ffffff;
+
+/* CONFIGURAÇÕES E EXPANDER */
+div[data-testid="stSidebar"] details {
+    background-color: #F1F5F9;
+    border-radius: 8px;
 }
+
 </style>
 """, unsafe_allow_html=True)
 
