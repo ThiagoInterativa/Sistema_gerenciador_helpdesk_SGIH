@@ -7,9 +7,10 @@ numa thread separada, e o usuário PODE voltar para "Visão Geral"
 ou qualquer outro menu enquanto ela roda.
 Um badge na sidebar mostra o progresso em tempo real.
 """
+import hashlib
+import hmac
 import streamlit as st
 from streamlit_autorefresh import st_autorefresh
-from modules.visao_geral import renderizar_botao_audio
 
 # ==========================================================
 # CONFIGURAÇÃO DA PÁGINA
@@ -20,6 +21,54 @@ st.set_page_config(
     page_icon="🖥️"
 )
 
+# ==========================================================
+# AUTENTICAÇÃO DO PAINEL (GATE)
+# ==========================================================
+def _hash_senha(senha: str, salt: str) -> str:
+    return hashlib.pbkdf2_hmac(
+        "sha256",
+        senha.encode("utf-8"),
+        salt.encode("utf-8"),
+        200_000,
+    ).hex()
+
+def exigir_login() -> bool:
+    if st.session_state.get("auth_ok"):
+        return True
+
+    st.title("🔒 Login — SGIH")
+    with st.form("login_form"):
+        usuario = st.text_input("Usuário").strip()
+        senha = st.text_input("Senha", type="password")
+        entrar = st.form_submit_button("Entrar", type="primary")
+
+    if not entrar:
+        return False
+
+    tentativas = st.session_state.get("login_tentativas", 0)
+    if tentativas >= 5:
+        st.error("Muitas tentativas inválidas nesta sessão. Recarregue a página.")
+        return False
+
+    usuarios = st.secrets.get("painel_auth", {})
+    cfg = usuarios.get(usuario)
+    if cfg and cfg.get("salt") and cfg.get("hash"):
+        salt_esperado = "".join(str(cfg["salt"]).split())
+        hash_esperado = "".join(str(cfg["hash"]).split())
+        if hmac.compare_digest(_hash_senha(senha, salt_esperado), hash_esperado):
+            st.session_state["auth_ok"] = True
+            st.session_state["auth_user"] = usuario
+            st.session_state["login_tentativas"] = 0
+            st.rerun()
+
+    st.session_state["login_tentativas"] = tentativas + 1
+    st.error("Usuário ou senha inválidos.")
+    return False
+
+if not exigir_login():
+    st.stop()
+
+from modules.visao_geral import renderizar_botao_audio
 
 # ==========================================================
 # CSS - ADAPTAÇÃO AUTOMÁTICA AO TEMA CLARO / ESCURO
@@ -191,12 +240,21 @@ with st.sidebar:
             # Botão de som do Kanban (dentro do expansor)
             st.markdown("---")
             renderizar_botao_audio()
+
+            st.markdown("---")
+            st.caption(f"Usuário: {st.session_state.get('auth_user', '')}")
+            if st.button("🚪 Sair", key="btn_sair_sgih", use_container_width=True):
+                st.session_state.clear()
+                st.rerun()
     else:
         st.button(
             "⚙️",
             key="btn_config_icon",
             help="Configurações de atualização"
         )
+        if st.button("🚪", key="btn_sair_sgih_compacto", help="Sair"):
+            st.session_state.clear()
+            st.rerun()
 
     # ======================================================
     # BADGE DE JOBS
